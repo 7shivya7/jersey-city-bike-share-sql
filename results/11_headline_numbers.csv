@@ -1,8 +1,7 @@
-what|value
-Rows in the twelve files|987285
-Rows left out|2086
-Trips counted|985199
-Trips on electric bikes, percent|63.2
-Grove St PATH, bikes gained since midnight by 10 AM, fall weekday|80.1
-Six stations that lose most, bikes per day together, fall|-20.6
-(6 rows)
+what,value
+Rows in the twelve files,987285
+Rows left out,2086
+Trips counted,985199
+"Trips on electric bikes, percent",63.2
+"Grove St PATH, bikes gained since midnight by 10 AM, fall weekday",80.1
+"Six stations that lose most, bikes per day together, fall",-20.6
