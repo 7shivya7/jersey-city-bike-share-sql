@@ -1,5 +1,7 @@
 # Where do the bikes go?
 
+[![Rebuild](https://github.com/7shivya7/jersey-city-bike-share-sql/actions/workflows/rebuild.yml/badge.svg)](https://github.com/7shivya7/jersey-city-bike-share-sql/actions/workflows/rebuild.yml)
+
 Bike share only works if there's a bike where you start and a free dock where you finish. I used PostgreSQL to find where that breaks down in Jersey City and Hoboken, with 985,000 real Citi Bike trips from December 2025 to November 2026.
 
 ![Map of stations that have gained or lost bikes by 10 AM](docs/preview.png)
@@ -44,7 +46,7 @@ Every number above can be looked up in a file that the SQL writes. Running the p
 
 | Finding | Result | SQL |
 |---|---|---|
-| Trips, electric share, 80 bikes by 10 AM, 21 bikes a day | `results/11_headline_numbers.csv` | `sql/11_headline_numbers.sql` |
+| Trips, electric share, 80 bikes by 10 AM, 21 bikes a day | `results/11_headline_numbers.csv` | `sql/10_headline_numbers.sql` |
 | Grove St, morning and evening | `results/04_commute_flow.csv` | `sql/06_station_balance.sql` |
 | Busy and quiet days at Grove St | `results/07_morning_gain_spread.csv` | `sql/06_station_balance.sql` |
 | Swings that undo themselves | `results/05_swing_and_recovery.csv` | `sql/06_station_balance.sql` |
@@ -69,8 +71,8 @@ These are patterns in one year of trips. They show what riders did, not why. The
 | `sql/07_electric_vs_classic.sql` | Time saved on the same route |
 | `sql/08_routes.sql` | Busiest connections in both directions |
 | `sql/09_checks.sql` | Stops the run if the numbers don't add up |
-| `sql/10_map_data.sql` | Writes the data for the map page |
-| `sql/11_headline_numbers.sql` | Writes the totals quoted here, so they can be looked up |
+| `sql/10_headline_numbers.sql` | Writes the totals quoted here, so they can be looked up |
+| `sql/11_map_data.sql` | Writes the data for the map page |
 
 A few choices worth explaining:
 
@@ -94,6 +96,12 @@ psql -d bikes -f run_all.sql
 
 The download is about 35 MB. The second step loads twelve months, and the third rewrites `results/` and the map's data.
 
+### Can anyone rebuild it?
+
+Yes. Nothing depends on my computer. **No approval or account is needed, but you do need an internet connection.** The trips can't be stored here, so `load.sh` downloads them from Citi Bike's public files. If Citi Bike moves or corrects those files, the download could stop working or the numbers could change slightly. Those files aren't mine to control.
+
+GitHub also rebuilds the project on a clean machine after every change, with PostgreSQL 14, 16 and 18, and fails if any result comes out different. The badge at the top shows the latest run.
+
 ## Data and limits
 
 - Source: [Citi Bike system data](https://citibikenyc.com/system-data), the Jersey City files. Their [terms](https://ride.citibikenyc.com/data-sharing-policy) don't allow re-publishing the dataset, so the trips aren't in this repository and the script downloads them. Only averages and totals are here. This project isn't connected to Citi Bike.
@@ -107,3 +115,11 @@ The download is about 35 MB. The second step loads twelve months, and the third 
 **The trip data can't be republished, and the results are for non-commercial use only.** Citi Bike's [data policy](https://ride.citibikenyc.com/data-sharing-policy) doesn't allow anyone to share the trips as a dataset of their own, and it allows analyses like this one only for non-commercial purposes. That covers `results/`, `docs/data.js` and the pictures here. To get the trips, run `load.sh`, which downloads them from Citi Bike.
 
 The results describe one year in Jersey City and Hoboken. Please don't apply them to other cities or years.
+
+## Credit
+
+If you use this code or refer to it, you need to credit me and link to this repository:
+
+> Shivya (7shivya7). *Where do the bikes go?* 2026. https://github.com/7shivya7/jersey-city-bike-share-sql
+
+This covers my own work: the SQL, the script, the map and the write-up. The trip data stays under Citi Bike's terms, described above.

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: If you use or refer to this code, please credit it as below.
+type: software
+title: "Where do the bikes go?"
+authors:
+  - alias: 7shivya7
+    given-names: Shivya
+repository-code: "https://github.com/7shivya7/jersey-city-bike-share-sql"
+date-released: 2026-12-22

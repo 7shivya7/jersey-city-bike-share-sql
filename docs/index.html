@@ -7,42 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#08201c);--ink:light-dark(#0b2a24,#ecf6e4);--mute:light-dark(#4d655f,#a3bbb2);--line:light-dark(#dbe5e0,#21443c);--deep:#00463c;--lime:#e6f5c8;--coral:#ff7d68;--fill:light-dark(#00463c,#a9dcae)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.n{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
-h1{font-size:clamp(33px,4.1vw,54px)}h2{font-size:clamp(25px,2.7vw,35px)}p{margin:12px 0 0;max-width:62ch}
-.pad{padding-inline:max(5vw,16px)}
-.hero{background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(100vh,820px)}
-.say{padding-block:clamp(28px,4.5vw,60px);padding-left:max(5vw,16px);padding-right:24px;display:flex;flex-direction:column}
-.say>p{color:#cfe3d9}
-.clock{font-size:clamp(46px,6vw,78px);margin-top:auto;padding-top:28px;font-variant-numeric:tabular-nums}
-.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
-.ctl button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--lime);background:transparent;color:var(--lime);cursor:pointer;border-radius:22px}
-.ctl select{font:600 16px Inter,sans-serif;min-height:44px;padding:0 12px;border:2px solid var(--lime);background:var(--deep);color:var(--lime);border-radius:22px;max-width:100%}.off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.ctl button[aria-pressed=true],#play{background:var(--lime);color:var(--deep)}#play{min-width:92px}
-input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--lime);cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:10px;font-size:15px;line-height:1.35;min-height:116px}
-.top b{display:block;font-weight:600;margin-bottom:4px}.top div:first-child b{color:var(--lime)}.top div:last-child b{color:var(--coral)}.top span{display:flex;justify-content:space-between;gap:10px}.top span i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#map{display:block;width:100%;height:100%;min-height:560px}
-section{padding-block:clamp(40px,5vw,72px)}section+section{border-top:1px solid var(--line)}
-.mute{color:var(--mute)}h3{font:700 21px/1.2 "Inter Tight",Inter,sans-serif;margin:0}.gap{margin-top:32px}.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;margin-top:18px;font-variant-numeric:tabular-nums}th{text-align:left;font-size:14px;font-weight:500;color:var(--mute);padding:0 12px 8px 0;vertical-align:bottom}td{padding:9px 12px 9px 0;border-top:1px solid var(--line);line-height:1.3}td:nth-child(2){width:46%}td i{display:inline-block;height:13px;background:var(--fill);border-radius:0 3px 3px 0;margin-right:8px;vertical-align:-1px}td:last-child{padding-right:0;font-weight:600}
-#drift div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);line-height:1.3}#drift div:first-child{margin-top:18px}#drift span i{display:inline-block;height:13px;background:var(--coral);border-radius:0 3px 3px 0;margin-right:8px;vertical-align:-1px}#drift b{font-weight:600}
-#grove{display:block;width:100%;height:320px;margin-top:20px}
-#cal{display:block;width:100%;margin-top:24px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
-#hours{display:block;width:100%;height:300px;margin-top:20px}
-.save{margin-top:22px}.save div{display:grid;grid-template-columns:8.4em minmax(0,1fr) 3.2em;gap:12px;align-items:center;margin-top:16px;font-variant-numeric:tabular-nums}
-.save span i{display:block;height:13px;border-radius:0 3px 3px 0;margin:3px 0}.save b{font-weight:600}
-.key{display:flex;gap:20px;font-size:14px;margin-top:14px;flex-wrap:wrap}.key i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px}
-footer{background:var(--deep);color:#cfe3d9;padding-block:30px 44px;font-size:14px}footer p:first-child{margin:0}
-#tip{position:fixed;pointer-events:none;background:#fff;color:#0b2a24;padding:8px 11px;font-size:14px;line-height:1.35;opacity:0;z-index:9;white-space:pre-line;box-shadow:0 2px 14px #0005;max-width:260px}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.say{padding-right:max(5vw,16px);padding-bottom:0}.two{grid-template-columns:minmax(0,1fr)}#map{height:min(120vw,680px);min-height:0}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="hero">
@@ -98,104 +63,6 @@ footer{background:var(--deep);color:#cfe3d9;padding-block:30px 44px;font-size:14
 <div id="tip"></div>
 
 <script src="data.js"></script>
-<script>
-{
-const $ = id => document.getElementById(id);
-const make = (tag, text) => { const e = document.createElement(tag); if (text != null) e.textContent = text; return e; };
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const tip = (text, e) => { const t = $('tip'); t.style.opacity = text ? 1 : 0; if (!text) return; t.textContent = text;
-  t.style.left = Math.max(8, Math.min(e.clientX + 14, innerWidth - t.offsetWidth - 8)) + 'px'; t.style.top = Math.max(8, e.clientY - t.offsetHeight - 12) + 'px'; };
-const hover = root => { root.onpointermove = e => { const m = e.target.closest('[data-tip]'); tip(m && m.dataset.tip, e); }; root.onpointerleave = () => tip(); };
-const hourName = h => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM');
-const signed = v => (v > 0 ? '+' : '') + Math.round(v);
-const short = s => s.replace('South Waterfront Walkway - ', '').replace('Hoboken Terminal - Hudson St & Hudson Pl', 'Hoboken Terminal');
-let weekend = false, timer = null;
-
-const S = DATA.stations, kx = Math.cos(40.73 * Math.PI / 180);
-const box = {x0: Math.min(...S.map(s => s[3])) * kx, x1: Math.max(...S.map(s => s[3])) * kx, y0: Math.min(...S.map(s => s[2])), y1: Math.max(...S.map(s => s[2]))};
-let dots = [];
-function map() {
-  const svg = $('map'), W = svg.clientWidth, H = svg.clientHeight, pad = Math.min(56, W * .1);
-  const k = Math.min((W - 2 * pad) / (box.x1 - box.x0), (H - 2 * pad) / (box.y1 - box.y0));
-  const ox = (W - k * (box.x1 - box.x0)) / 2, oy = (H - k * (box.y1 - box.y0)) / 2;
-  const x = lng => ox + (lng * kx - box.x0) * k, y = lat => oy + (box.y1 - lat) * k, top = DATA.routes[0][4];
-  svg.innerHTML = DATA.routes.map(r => `<line x1="${x(r[1])}" y1="${y(r[0])}" x2="${x(r[3])}" y2="${y(r[2])}" stroke="#fff" stroke-opacity="${.05 + .3 * r[4] / top}" stroke-width="${1 + 5 * r[4] / top}" stroke-linecap="round"/>`).join('')
-    + S.map((s, i) => `<g data-i="${i}"><circle cx="${x(s[3])}" cy="${y(s[2])}" r="2" fill="#fff" fill-opacity=".55"/><circle class="b" cx="${x(s[3])}" cy="${y(s[2])}" r="0"/><circle cx="${x(s[3])}" cy="${y(s[2])}" r="12" fill="transparent"/></g>`).join('')
-    + [['Hoboken', 40.7525, -74.051], ['Jersey City', 40.7005, -74.066]].map(([t, a, b]) => `<text x="${x(b)}" y="${y(a)}" fill="#fff" fill-opacity=".6" font-size="${W < 600 ? 15 : 20}" font-weight="600">${t}</text>`).join('')
-    + '<g id="labels"></g>';
-  dots = [...svg.querySelectorAll('.b')]; svg.pos = S.map(s => [x(s[3]), y(s[2])]); svg.unit = Math.min(W, H) / 640; paint();
-}
-const profile = (i, key = $('season').value + (weekend ? 0 : 1)) => S[i][4][key];
-const level = i => (profile(i) || [0, []])[1][+$('hour').value] || 0;  // closed stations have no profile
-function paint() {
-  const h = +$('hour').value, svg = $('map'), r = v => Math.sqrt(Math.abs(v)) * 5 * svg.unit;
-  $('clock').textContent = h === 23 ? 'Midnight' : hourName(h + 1);  // the level at the end of the hour
-  $('hour').setAttribute('aria-valuetext', $('clock').textContent);
-  dots.forEach((d, i) => { const v = level(i); d.parentNode.style.display = profile(i) ? '' : 'none'; d.setAttribute('r', Math.abs(v) < .5 ? 0 : r(v)); d.setAttribute('fill', v > 0 ? '#d3f07f' : '#ff7d68'); d.setAttribute('fill-opacity', '.82'); });
-  const order = S.map((_, i) => i).filter(i => profile(i)).sort((a, b) => level(b) - level(a));
-  const lists = [['Gained most', order.slice(0, 3)], ['Lost most', order.slice(-3).reverse()]];
-  $('top').replaceChildren(...lists.map(([t, ids]) => { const d = make('div'); d.append(make('b', t)); ids.forEach(i => { const p = make('span'); p.append(make('i', short(S[i][0])), make('span', signed(level(i)))); d.append(p); }); return d; }));
-  const used = [], W = svg.clientWidth; let s = '';
-  [...S.keys()].sort((a, b) => Math.abs(level(b)) - Math.abs(level(a))).slice(0, 9).forEach(i => {
-    if (Math.abs(level(i)) < 4) return;
-    const [px, py] = svg.pos[i], name = short(S[i][0]), w = name.length * 7.4 + 8, right = px + r(level(i)) + 6 + w < W, x0 = right ? px + r(level(i)) + 6 : px - r(level(i)) - 6 - w;
-    if (used.some(u => x0 < u[0] + u[2] && x0 + w > u[0] && Math.abs(py - u[1]) < 18) || x0 < 4) return;
-    used.push([x0, py, w]);
-    s += `<text x="${right ? x0 : x0 + w}" y="${py + 5}" text-anchor="${right ? 'start' : 'end'}" fill="#fff" stroke="#00463c" stroke-width="4" paint-order="stroke" font-size="14" font-weight="600">${esc(name)}</text>`; });
-  $('labels').innerHTML = s;
-}
-$('map').onpointermove = e => { const g = e.target.closest('[data-i]'); if (!g) return tip(); const i = +g.dataset.i, v = level(i);
-  tip(`${S[i][0]}, ${S[i][1]}\n${v >= 0 ? 'Gained' : 'Lost'} ${Math.abs(v).toFixed(1)} bikes since midnight\n${profile(i)[0]} bikes in or out a day`, e); };
-$('map').onpointerleave = () => tip();
-const stop = () => { clearInterval(timer); timer = null; $('play').textContent = 'Play'; };
-$('hour').oninput = () => { stop(); paint(); };
-$('play').onclick = () => { if (timer) return stop(); $('play').textContent = 'Pause'; timer = setInterval(() => { $('hour').value = (+$('hour').value + 1) % 24; paint(); }, 800); };
-const mode = w => { weekend = w; $('wd').setAttribute('aria-pressed', !w); $('we').setAttribute('aria-pressed', w); paint(); };
-$('season').onchange = () => paint();
-$('wd').onclick = () => mode(false); $('we').onclick = () => mode(true);
-
-function calendar() {
-  const svg = $('cal'), W = svg.clientWidth, start = new Date(2025, 11, 1), off = (start.getDay() + 6) % 7, top = Math.max(...DATA.days);
-  const perRow = W < 700 ? 27 : 53, rows = Math.ceil(53 / perRow), left = 34, c = (W - left) / perRow, block = 7 * c + 34, H = rows * block; svg.setAttribute('height', H); svg.style.height = H + 'px';
-  let s = ''; for (let r = 0; r < rows; r++) ['Mon', 'Fri', 'Sun'].forEach((d, i) => s += `<text x="0" y="${r * block + 22 + [0, 4, 6][i] * c + c * .72}" font-size="13" fill="var(--mute)">${d}</text>`);
-  DATA.days.forEach((n, i) => { const d = new Date(2025, 11, 1 + i), w = Math.floor((i + off) / 7), row = Math.floor(w / perRow), x = left + (w % perRow) * c, y = row * block + 22 + (i + off) % 7 * c;
-    if (d.getDate() === 1 && x < W - 28) s += `<text x="${x}" y="${row * block + 13}" font-size="13" fill="var(--mute)">${d.toLocaleDateString('en-US', {month: 'short'})}</text>`;
-    s += `<rect x="${x}" y="${y}" width="${c - 2}" height="${c - 2}" rx="2" fill="${n ? `color-mix(in srgb, var(--fill) ${Math.round(6 + 94 * n / top)}%, var(--bg))` : 'var(--coral)'}" data-tip="${n.toLocaleString()} trips\n${d.toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'})}"/>`; });
-  svg.innerHTML = s;
-}
-hover($('cal'));
-
-function hours() {
-  const svg = $('hours'), W = svg.clientWidth, H = 300, d = DATA.hours.filter(r => r[0]), top = 260, x = h => 34 + h / 23 * (W - 124), y = v => 270 - v / top * 255;
-  let s = ''; [0, 100, 200].forEach(v => s += `<line x1="34" x2="${x(23)}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="26" y="${y(v) + 5}" text-anchor="end" font-size="13" fill="var(--mute)">${v}</text>`);
-  [0, 6, 12, 18].forEach(h => s += `<text x="${x(h)}" y="292" text-anchor="${h ? 'middle' : 'start'}" font-size="13" fill="var(--mute)">${hourName(h)}</text>`);
-  [[2, 'var(--fill)', 'Members'], [3, 'var(--coral)', 'Casual riders']].forEach(([c, col, name]) => {
-    s += `<path d="M${d.map(r => x(r[1]) + ' ' + y(r[c])).join('L')}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`;
-    s += c === 2 ? `<text x="${x(18) + 12}" y="${y(d[18][2]) + 2}" font-size="14" font-weight="600" fill="var(--ink)">${name}</text>` : `<text x="${x(12)}" y="${y(d[12][3]) - 12}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)" stroke="var(--bg)" stroke-width="4" paint-order="stroke">${name}</text>`; });
-  d.forEach(r => s += `<rect x="${x(r[1]) - (W - 124) / 46}" y="0" width="${(W - 124) / 23}" height="272" fill="transparent" data-tip="${hourName(r[1])}\n${r[2]} member trips\n${r[3]} casual trips"/>`);
-  svg.innerHTML = s;
-}
-hover($('hours'));
-const longest = Math.max(...DATA.electric.map(r => r[1]));
-$('save').append(...DATA.electric.map(([name, classic, electric, pct]) => { const d = make('div'), bars = make('span');
-  [[classic, '--coral'], [electric, '--fill']].forEach(([v, c]) => { const i = make('i'); i.style.width = v / longest * 100 + '%'; i.style.background = `var(${c})`; bars.append(i); });
-  d.dataset.tip = `${classic} minutes on a classic bike\n${electric} minutes on an electric bike`; d.append(make('span', name), bars, make('b', '-' + pct + '%')); return d; }));
-hover($('save'));
-const swings = DATA.swing.map(r => [short(r[0]), r[1], r[2]]);
-$('swing').tBodies[0].append(...swings.map(([name, v, left]) => { const tr = make('tr'), td = make('td'), i = make('i'); i.style.width = v / swings[0][1] * 70 + '%'; td.append(i, v); tr.append(make('td', name), td, make('td', (left > 0 ? '+' : '') + left)); return tr; }));
-$('drift').append(...DATA.drift.map(([name, v]) => { const d = make('div'), b = make('span'), i = make('i'); i.style.width = v / DATA.drift[0][1] * 70 + '%'; b.append(i, make('b', v)); d.append(make('span', short(name)), b); return d; }));
-
-function grove() {
-  const svg = $('grove'), W = svg.clientWidth, H = 320, first = Date.UTC(2025, 11, 1), x = d => 38 + (Date.parse(d) - first) / 864e5 / 364 * (W - 50), y = v => 282 - (v + 10) / 130 * 268;
-  let s = ''; [0, 50, 100].forEach(v => s += `<line x1="38" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="30" y="${y(v) + 5}" text-anchor="end" font-size="13" fill="var(--mute)">${v}</text>`);
-  [['2025-12-15', 'Dec'], ['2026-03-15', 'Mar'], ['2026-06-15', 'Jun'], ['2026-09-15', 'Sep'], ['2026-11-15', 'Nov']].forEach(([d, t]) => s += `<text x="${x(d)}" y="310" text-anchor="middle" font-size="13" fill="var(--mute)">${t}</text>`);
-  DATA.grove.forEach(([d, v]) => s += `<g data-tip="${v > 0 ? '+' : ''}${v} bikes\n${new Date(d + 'T12:00').toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric'})}"><circle cx="${x(d)}" cy="${y(v)}" r="11" fill="transparent"/><circle cx="${x(d)}" cy="${y(v)}" r="4.5" fill="var(--fill)" fill-opacity="${d >= '2026-09' ? 1 : .42}"/></g>`);
-  svg.innerHTML = s;
-}
-hover($('grove'));
-const draw = () => { map(); calendar(); hours(); grove(); }; draw();
-const ro = new ResizeObserver(draw); ro.observe(document.body);
-}
-</script>
+<script src="page.js"></script>
 </body>
 </html>

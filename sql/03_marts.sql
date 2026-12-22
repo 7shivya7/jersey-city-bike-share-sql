@@ -1,9 +1,9 @@
 -- Small tables built from the trips, so the analysis and the map don't have to
 -- read a million rows each time.
-SET search_path = bikes;
 ANALYZE trips;
 
-DROP TABLE IF EXISTS stations, bike_moves_hourly, daily_trips, station_profile CASCADE;
+DROP TABLE IF EXISTS stations, bike_moves_hourly, daily_trips, station_profile,
+                     trips_per_hour, electric_time_saved, connections CASCADE;
 
 -- Grain: one row per station, with its most used name.
 CREATE TABLE stations AS

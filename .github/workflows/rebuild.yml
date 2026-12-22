@@ -1,0 +1,39 @@
+# Rebuilds the whole project on a clean machine and fails if any result changes.
+name: Rebuild
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: [14, 16, 18]
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres }}
+        env:
+          POSTGRES_PASSWORD: postgres    # only for this throwaway database
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v7
+      - run: createdb bikes
+      - run: ./load.sh
+      - run: psql -d bikes -f run_all.sql
+      - name: Results are the same as the ones in the repository
+        run: |
+          git status --short
+          test -z "$(git status --porcelain)"

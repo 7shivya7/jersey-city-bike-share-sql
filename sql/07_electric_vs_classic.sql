@@ -1,9 +1,6 @@
 -- Q4. How much time does an electric bike save?
 -- Compared on the same route in the same direction, so a longer average trip on
 -- one kind of bike can't skew it. Routes need 30 trips on each kind.
-SET search_path = bikes;
-
-DROP TABLE IF EXISTS electric_time_saved;
 CREATE TABLE electric_time_saved AS
 WITH routes AS (
     SELECT start_station_id, end_station_id,

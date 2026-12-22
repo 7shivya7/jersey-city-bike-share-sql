@@ -1,7 +1,5 @@
 -- Q2. Which days did demand collapse, and for how long?
 -- Every day is compared with the average of the 28 days before it.
-SET search_path = bikes;
-
 \o results/03_quiet_spells.csv
 WITH compared AS (
     SELECT day, trips,

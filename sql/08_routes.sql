@@ -1,27 +1,26 @@
 -- Q5. What are the busiest connections, and are they balanced both ways?
-SET search_path = bikes;
+-- least/greatest puts trips from A to B and from B to A in the same row.
+CREATE TABLE connections AS
+SELECT least(start_station_id, end_station_id)                    AS station_a,
+       greatest(start_station_id, end_station_id)                 AS station_b,
+       count(*) FILTER (WHERE start_station_id < end_station_id)  AS a_to_b,
+       count(*) FILTER (WHERE start_station_id > end_station_id)  AS b_to_a,
+       count(*)                                                   AS trips
+FROM trips
+WHERE start_station_id <> end_station_id
+  AND end_station_id IN (SELECT station_id FROM stations)
+GROUP BY 1, 2;
 
 \o results/10_busiest_connections.csv
-WITH pairs AS (
-    -- least/greatest puts A to B and B to A in the same group
-    SELECT least(start_station_id, end_station_id)     AS a,
-           greatest(start_station_id, end_station_id)  AS b,
-           count(*) FILTER (WHERE start_station_id < end_station_id) AS a_to_b,
-           count(*) FILTER (WHERE start_station_id > end_station_id) AS b_to_a
-    FROM trips
-    JOIN stations e ON e.station_id = trips.end_station_id
-    WHERE start_station_id <> end_station_id
-    GROUP BY 1, 2
-)
-SELECT sa.station                                              AS station_a,
-       sb.station                                              AS station_b,
+SELECT a.station                                              AS station_a,
+       b.station                                              AS station_b,
        a_to_b,
        b_to_a,
-       a_to_b + b_to_a                                         AS trips,
-       round(100.0 * greatest(a_to_b, b_to_a) / (a_to_b + b_to_a), 1) AS busier_direction_pct
-FROM pairs
-JOIN stations sa ON sa.station_id = a
-JOIN stations sb ON sb.station_id = b
+       trips,
+       round(100.0 * greatest(a_to_b, b_to_a) / trips, 1)     AS busier_direction_pct
+FROM connections c
+JOIN stations a ON a.station_id = c.station_a
+JOIN stations b ON b.station_id = c.station_b
 ORDER BY trips DESC
 LIMIT 10;
 \o

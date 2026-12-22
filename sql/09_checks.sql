@@ -1,6 +1,4 @@
 -- Stops the run if the numbers don't hold together.
-SET search_path = bikes;
-
 DO $$
 BEGIN
     ASSERT (SELECT count(*) FROM load_log) = 12, 'expected twelve monthly files';
