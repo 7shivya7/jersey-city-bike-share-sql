@@ -21,6 +21,6 @@ SELECT a.station                                              AS station_a,
 FROM connections c
 JOIN stations a ON a.station_id = c.station_a
 JOIN stations b ON b.station_id = c.station_b
-ORDER BY trips DESC
+ORDER BY trips DESC, station_a, station_b
 LIMIT 10;
 \o

@@ -32,7 +32,7 @@ SELECT 'const DATA = ' || json_build_object(
         SELECT json_agg(json_build_array(station, round(swing), round(left_at_midnight, 1)) ORDER BY swing DESC)
         FROM (SELECT * FROM station_swing ORDER BY swing DESC LIMIT 7) s),
     'drift', (
-        SELECT json_agg(json_build_array(station, round(bikes_per_day, 1)) ORDER BY round(bikes_per_day, 1), station)
+        SELECT json_agg(json_build_array(station, round(bikes_per_day, 1)) ORDER BY round(bikes_per_day, 1), station COLLATE "C")
         FROM (SELECT * FROM station_drift ORDER BY bikes_per_day LIMIT 6) d),
     'routes', (
         SELECT json_agg(json_build_array(round(a.lat::numeric, 5), round(a.lng::numeric, 5),

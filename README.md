@@ -55,7 +55,7 @@ Every number above can be looked up in a file that the SQL writes. Running the p
 | Seasons and members | `results/01_monthly.csv` | `sql/04_demand.sql` |
 | The eight-day slump | `results/03_quiet_spells.csv` | `sql/05_quiet_days.sql` |
 
-These are patterns in one year of trips. They show what riders did, not why. The recommendations are my own judgment.
+These are patterns in one year of trips. They show what riders did, not why. The recommendations are judgment calls.
 
 ## How it's built
 
@@ -122,4 +122,4 @@ If you use this code or refer to it, you need to credit me and link to this repo
 
 > Shivya Kalra (7shivya7). *Where do the bikes go?* 2026. https://github.com/7shivya7/jersey-city-bike-share-sql
 
-This covers my own work: the SQL, the script, the map and the write-up. The trip data stays under Citi Bike's terms, described above.
+This covers what's in this repository: the SQL, the script, the map and the write-up. The trip data stays under Citi Bike's terms, described above.

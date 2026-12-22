@@ -8,7 +8,7 @@ DROP TABLE IF EXISTS stations, bike_moves_hourly, daily_trips, station_profile,
 -- Grain: one row per station, with its most used name.
 CREATE TABLE stations AS
 SELECT station_id,
-       (array_agg(station ORDER BY trips DESC, station))[1]  AS station,
+       (array_agg(station ORDER BY trips DESC, station COLLATE "C"))[1]  AS station,
        CASE left(station_id, 2) WHEN 'HB' THEN 'Hoboken'
                                 ELSE 'Jersey City' END       AS city,
        sum(lat * trips) / sum(trips)                         AS lat,

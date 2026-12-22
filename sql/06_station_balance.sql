@@ -107,5 +107,5 @@ FROM bike_moves_hourly
 JOIN stations USING (station_id)
 GROUP BY station_id, station, city
 HAVING max(day) - min(day) < 300
-ORDER BY trips_in_and_out DESC, station;
+ORDER BY trips_in_and_out DESC, station COLLATE "C";
 \o
