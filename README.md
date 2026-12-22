@@ -120,6 +120,6 @@ The results describe one year in Jersey City and Hoboken. Please don't apply the
 
 If you use this code or refer to it, you need to credit me and link to this repository:
 
-> Shivya (7shivya7). *Where do the bikes go?* 2026. https://github.com/7shivya7/jersey-city-bike-share-sql
+> Shivya Kalra (7shivya7). *Where do the bikes go?* 2026. https://github.com/7shivya7/jersey-city-bike-share-sql
 
 This covers my own work: the SQL, the script, the map and the write-up. The trip data stays under Citi Bike's terms, described above.
