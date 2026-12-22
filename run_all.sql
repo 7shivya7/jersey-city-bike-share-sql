@@ -15,4 +15,5 @@ SET client_min_messages = warning;
 \i sql/06_station_balance.sql
 \i sql/07_electric_vs_classic.sql
 \i sql/08_routes.sql
+\i sql/11_headline_numbers.sql
 \i sql/10_map_data.sql

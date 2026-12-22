@@ -6,6 +6,16 @@ Bike share only works if there's a bike where you start and a free dock where yo
 
 **Open `docs/index.html` in a browser for the interactive map.** Press Play to watch an average day go by, or pick another season.
 
+## What I used
+
+| | |
+|---|---|
+| Type of project | Data engineering and analysis: monthly data loading, a partitioned database and an interactive map |
+| Languages | SQL (PostgreSQL), HTML, CSS and JavaScript for the page, Bash for the download script |
+| Database | PostgreSQL. Written on version 16, needs 14 or newer |
+| Tools | `psql`, `curl` and `unzip` to run it, Git and GitHub |
+| Charts | Drawn as SVG in plain JavaScript, with no chart library. Fonts come from Google Fonts |
+
 ## What I found
 
 Station numbers are averages for fall 2026 (September to November), the newest full season.
@@ -14,9 +24,9 @@ Station numbers are averages for fall 2026 (September to November), the newest f
 - **The average hides the busy days.** One weekday in ten, Grove St gained 104 bikes or more in the morning. One in ten, it gained 34 or fewer.
 - **Big swings mostly undo themselves.** Grove St swings by 91 bikes in a day and is only about 4 above where it started by midnight. River St & 1 St swings by 69.
 - **Small leaks don't.** Oakland Ave gets back 24% fewer bikes than it sends out, about 6 a day. The six stations with the largest losses lose about 21 bikes a day between them. River St & 1 St goes the other way and gains about 9.
-- **Electric bikes are 25% faster on the same route**, and the gain grows with distance: 14% under half a mile, 34% from 1.5 miles up. They make up 63% of trips.
+- **Electric bikes take 25% less time on the same route**, and the saving grows with distance: 14% under half a mile, 34% from 1.5 miles up. They make up 63% of trips.
 - **Demand is seasonal.** February had 23% of October's trips. Members made 86% of trips in January and 72% in August.
-- **The longest slump lasted eight days**, from January 25 to February 1, with trips 78% below the usual level. February 23 had no trips at all.
+- **The longest slump lasted eight days**, from January 25 to February 1, with trips 78% below the usual level. February 23 has no trips at all in the data.
 
 ![Stations that need space and stations that need a refill](docs/preview-balance.png)
 
@@ -24,9 +34,26 @@ Station numbers are averages for fall 2026 (September to November), the newest f
 
 ## What I'd do with this
 
-1. Add space at Grove St PATH and River St & 1 St, with extra docks or a staffed parking area until about 4 PM. Trucking bikes away in the morning would leave the evening riders short. I'd plan for the busy days, around 104 bikes at Grove St, and not for the average.
+1. Add space at Grove St PATH and River St & 1 St, with extra docks or a staffed parking area until about 4 PM. Trucking bikes away in the morning could leave the evening riders short. The data has no dock counts, so I'd check those first. I'd plan for the busy days, around 104 bikes at Grove St, and not for the average.
 2. Put the six losing stations on a regular refill route, starting with Oakland Ave, and collect bikes from River St & 1 St.
 3. Schedule heavy bike maintenance for January and February, when far fewer bikes are needed.
+
+## Where each number comes from
+
+Every number above can be looked up in a file that the SQL writes. Running the project again gives the same files.
+
+| Finding | Result | SQL |
+|---|---|---|
+| Trips, electric share, 80 bikes by 10 AM, 21 bikes a day | `results/11_headline_numbers.csv` | `sql/11_headline_numbers.sql` |
+| Grove St, morning and evening | `results/04_commute_flow.csv` | `sql/06_station_balance.sql` |
+| Busy and quiet days at Grove St | `results/07_morning_gain_spread.csv` | `sql/06_station_balance.sql` |
+| Swings that undo themselves | `results/05_swing_and_recovery.csv` | `sql/06_station_balance.sql` |
+| Stations that keep losing bikes | `results/06_daily_drift.csv` | `sql/06_station_balance.sql` |
+| Time saved by electric bikes | `results/09_electric_time_saved.csv` | `sql/07_electric_vs_classic.sql` |
+| Seasons and members | `results/01_monthly.csv` | `sql/04_demand.sql` |
+| The eight-day slump | `results/03_quiet_spells.csv` | `sql/05_quiet_days.sql` |
+
+These are patterns in one year of trips. They show what riders did, not why. The recommendations are my own judgment.
 
 ## How it's built
 
@@ -43,6 +70,7 @@ Station numbers are averages for fall 2026 (September to November), the newest f
 | `sql/08_routes.sql` | Busiest connections in both directions |
 | `sql/09_checks.sql` | Stops the run if the numbers don't add up |
 | `sql/10_map_data.sql` | Writes the data for the map page |
+| `sql/11_headline_numbers.sql` | Writes the totals quoted here, so they can be looked up |
 
 A few choices worth explaining:
 
@@ -73,3 +101,9 @@ The download is about 35 MB. The second step loads twelve months, and the third 
 - The Jersey City files hold only trips that start there. Station balances leave out trips to New York, because the ones coming back are in a different file.
 - There's no data on how many bikes or docks a station has, or on when trucks move bikes. The balances show what riders do, not when a station was actually empty.
 - The quiet spells aren't matched to weather or holidays. Adding daily weather would be the next step.
+
+## Can this be reused?
+
+**The trip data can't be republished, and the results are for non-commercial use only.** Citi Bike's [data policy](https://ride.citibikenyc.com/data-sharing-policy) doesn't allow anyone to share the trips as a dataset of their own, and it allows analyses like this one only for non-commercial purposes. That covers `results/`, `docs/data.js` and the pictures here. To get the trips, run `load.sh`, which downloads them from Citi Bike.
+
+The results describe one year in Jersey City and Hoboken. Please don't apply them to other cities or years.
