@@ -1,0 +1,6 @@
+route_length,routes,trips,classic_minutes,electric_minutes,time_saved_pct,pct_routes_electric_faster
+Under 0.5 miles,664,261170,3.7,3.2,14,87
+0.5 to 1 mile,976,381484,7.3,5.4,26,100
+1 to 1.5 miles,378,100628,11.0,7.7,30,100
+1.5 miles or more,72,10965,17.5,11.5,34,100
+All routes,2090,754247,6.7,5.0,25,96

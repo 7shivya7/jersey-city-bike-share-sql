@@ -1,0 +1,6 @@
+station,weekdays,average,quiet_day_p10,typical_day,busy_day_p90,highest
+Grove St PATH,65,77,34,86,104,109
+River St & 1 St,65,57,18,62,87,95
+Bergen Ave & Sip Ave,65,27,14,28,38,45
+Hudson Pl & Hoboken Terminal,64,27,19,29,34,35
+Exchange Pl,65,19,7,21,26,28
